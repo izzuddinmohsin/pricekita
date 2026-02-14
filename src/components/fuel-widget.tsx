@@ -14,9 +14,9 @@ interface FuelRow {
 }
 
 const fuelTypes = [
-  { key: "ron95" as const, label: "RON 95", color: "emerald" },
-  { key: "ron97" as const, label: "RON 97", color: "amber" },
-  { key: "diesel" as const, label: "Diesel", color: "blue" },
+  { key: "ron95" as const, label: "RON 95", iconColor: "text-emerald-400" },
+  { key: "ron97" as const, label: "RON 97", iconColor: "text-amber-400" },
+  { key: "diesel" as const, label: "Diesel", iconColor: "text-blue-400" },
 ];
 
 export function FuelWidget() {
@@ -60,7 +60,7 @@ export function FuelWidget() {
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      {fuelTypes.map(({ key, label, color }, index) => {
+      {fuelTypes.map(({ key, label, iconColor }, index) => {
         const price = latest[key];
         const prevPrice = prev?.[key];
         const change = price != null && prevPrice != null ? price - prevPrice : 0;
@@ -75,7 +75,7 @@ export function FuelWidget() {
           >
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <Fuel className={`w-5 h-5 text-${color}-400`} />
+                <Fuel className={`w-5 h-5 ${iconColor}`} />
                 <span className="font-semibold text-slate-200">{label}</span>
               </div>
               {change > 0 ? (

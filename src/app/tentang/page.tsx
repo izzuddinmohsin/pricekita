@@ -33,19 +33,22 @@ const features = [
     icon: Search,
     title: "Cari Harga Murah",
     desc: "Bandingkan harga barangan di kedai berhampiran anda dengan data terkini.",
-    color: "emerald",
+    iconBg: "bg-emerald-500/10",
+    iconColor: "text-emerald-400",
   },
   {
     icon: BarChart3,
     title: "Dashboard Analitik",
     desc: "Lihat trend harga, perbandingan negeri, dan barangan paling banyak naik harga.",
-    color: "blue",
+    iconBg: "bg-blue-500/10",
+    iconColor: "text-blue-400",
   },
   {
     icon: Bot,
     title: "Penasihat Bajet AI",
     desc: "Dapatkan cadangan menu mingguan jimat berdasarkan harga sebenar di kawasan anda.",
-    color: "amber",
+    iconBg: "bg-amber-500/10",
+    iconColor: "text-amber-400",
   },
 ];
 
@@ -151,8 +154,8 @@ export default function TentangPage() {
                   transition={{ delay: i * 0.1 }}
                   className="p-5 sm:p-6 rounded-2xl bg-slate-900 border border-white/5 hover:border-white/10 transition-colors text-center"
                 >
-                  <div className={`w-12 h-12 rounded-xl bg-${f.color}-500/10 flex items-center justify-center mx-auto mb-4`}>
-                    <Icon className={`w-6 h-6 text-${f.color}-400`} />
+                  <div className={`w-12 h-12 rounded-xl ${f.iconBg} flex items-center justify-center mx-auto mb-4`}>
+                    <Icon className={`w-6 h-6 ${f.iconColor}`} />
                   </div>
                   <h3 className="text-sm sm:text-base font-bold text-white mb-2">{f.title}</h3>
                   <p className="text-xs sm:text-sm text-slate-400">{f.desc}</p>

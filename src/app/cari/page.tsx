@@ -120,12 +120,24 @@ function CariContent() {
       .catch(() => setLoading(false));
   }, [query, category]);
 
-  // Load items when category changes
+  // Auto-load items when category changes (not on every keystroke)
   useEffect(() => {
     if (category) {
-      searchItems();
+      setLoading(true);
+      const params = new URLSearchParams({ action: "search", category });
+      if (query) params.set("q", query);
+      fetch(`/api/prices?${params}`)
+        .then((r) => r.json())
+        .then((d) => {
+          setItems(d.items || []);
+          setSelectedItem(null);
+          setPrices([]);
+          setLoading(false);
+        })
+        .catch(() => setLoading(false));
     }
-  }, [category, searchItems]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [category]);
 
   // Get cheapest prices for selected item
   const loadPrices = (item: Item) => {
