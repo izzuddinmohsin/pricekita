@@ -36,6 +36,10 @@ yarn-error.log*
 # vercel
 .vercel
 
+# project docs (private)
+CLAUDE.md
+brief.md
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
