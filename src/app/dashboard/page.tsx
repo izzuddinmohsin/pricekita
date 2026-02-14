@@ -234,10 +234,9 @@ export default function DashboardPage() {
                   <Skeleton className="h-4 w-3/4 bg-slate-800" />
                 </div>
               ) : trendData.length > 0 ? (
-                <div className="w-full overflow-x-auto -mx-2 px-2">
-                  <div className="min-w-[400px]">
+                <div className="w-full">
                     <ResponsiveContainer width="100%" height={250}>
-                      <LineChart data={trendData}>
+                      <LineChart data={trendData} margin={{ left: 0, right: 10, top: 5, bottom: 0 }}>
                         <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                         <XAxis
                           dataKey="date"
@@ -245,7 +244,7 @@ export default function DashboardPage() {
                           fontSize={11}
                           tickFormatter={(v) => v.slice(5)}
                         />
-                        <YAxis stroke="#64748b" fontSize={11} width={50} />
+                        <YAxis stroke="#64748b" fontSize={10} width={40} tickFormatter={(v) => `${v}`} />
                         <Tooltip
                           contentStyle={{
                             background: "#1e293b",
@@ -287,7 +286,6 @@ export default function DashboardPage() {
                         />
                       </LineChart>
                     </ResponsiveContainer>
-                  </div>
                 </div>
               ) : (
                 <div className="flex items-center justify-center h-48 sm:h-64 text-slate-500 text-sm">
@@ -313,29 +311,32 @@ export default function DashboardPage() {
               </div>
 
               {stateData.length > 0 ? (
-                <div className="w-full overflow-x-auto -mx-2 px-2">
-                  <div className="min-w-[400px]">
+                <div className="w-full">
                     <ResponsiveContainer width="100%" height={Math.max(300, stateData.length * 28)}>
                       <BarChart
                         data={stateData.map((s) => ({
                           ...s,
-                          state: s.state.replace("W.P. ", ""),
+                          state: s.state
+                            .replace("W.P. ", "")
+                            .replace("Negeri Sembilan", "N. Sembilan")
+                            .replace("Pulau Pinang", "P. Pinang"),
                         }))}
                         layout="vertical"
-                        margin={{ left: 80, right: 10 }}
+                        margin={{ left: 0, right: 10, top: 0, bottom: 0 }}
                       >
                         <CartesianGrid
                           strokeDasharray="3 3"
                           stroke="#1e293b"
                           horizontal={false}
                         />
-                        <XAxis type="number" stroke="#64748b" fontSize={11} />
+                        <XAxis type="number" stroke="#64748b" fontSize={10} tickFormatter={(v) => `RM${v}`} />
                         <YAxis
                           type="category"
                           dataKey="state"
-                          stroke="#64748b"
+                          stroke="#94a3b8"
                           fontSize={10}
-                          width={75}
+                          width={90}
+                          tick={{ fill: "#94a3b8" }}
                         />
                         <Tooltip
                           contentStyle={{
@@ -360,7 +361,6 @@ export default function DashboardPage() {
                         </Bar>
                       </BarChart>
                     </ResponsiveContainer>
-                  </div>
                 </div>
               ) : (
                 <div className="flex items-center justify-center h-36 sm:h-48 text-slate-500 text-sm">
